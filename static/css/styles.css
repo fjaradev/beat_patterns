@@ -122,18 +122,16 @@ input[type="range"] {
     transition: fill 0.1s ease;
 }
 
-/* Highlight animation triggered by JS */
-.grid-cell.highlight {
+.grid-cell.active-beat {
     background-color: var(--highlight-color);
     transform: scale(1.05);
     box-shadow: 0 0 20px var(--highlight-color);
 }
 
-.grid-cell.highlight svg {
+.grid-cell.active-beat svg {
     fill: #000;
 }
 
-/* Responsive adjustments */
 @media (max-width: 500px) {
     .grid-container {
         gap: 10px;

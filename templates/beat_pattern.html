@@ -1,11 +1,7 @@
-
-
-  
-    <div class="grid-container" id="grid">
-        {% for beat in pattern %}
-        <div>
-            <img src="{{ url_for('static', path='/images/' + (beat|string) + '.png') }}" alt="">
-        </div>
-        {% endfor %}
+<div class="grid-container" id="grid">
+    {% for beat in pattern %}
+    <div id="cell-{{ loop.index0 }}" class="grid-cell" data-subdivision="{{ beat }}">
+        <img src="{{ url_for('static', path='/images/' + (beat|string) + '.png') }}" alt="">
     </div>
-    
+    {% endfor %}
+</div>
