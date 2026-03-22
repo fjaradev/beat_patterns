@@ -6,7 +6,7 @@
 
         <!-- Control Panel -->
     <div class="controls">
-        <button id="generate-btn" hx-post="/generate-pattern" hx-target=".grid-container" hx-swap="outerHTML">Generate New Pattern</button>
+        <button id="generate-btn" hx-post="{{ url_for('generate_pattern') }}" hx-target=".grid-container" hx-swap="outerHTML">Generate New Pattern</button>
 
         
         <div class="tempo-section">

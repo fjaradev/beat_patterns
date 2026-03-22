@@ -4,7 +4,7 @@
     <div class="grid-container" id="grid">
         {% for beat in pattern %}
         <div>
-            <img src="static/images/{{beat}}.png" alt="">
+            <img src="{{ url_for('static', path='/images/' + (beat|string) + '.png') }}" alt="">
         </div>
         {% endfor %}
     </div>
