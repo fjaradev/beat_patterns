@@ -71,6 +71,24 @@ button#start.playing {
     background-color: #cf6679; /* Red for stop */
 }
 
+.icon-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+}
+
+.icon-btn img {
+    width: 24px; 
+    height: 24px;
+    border-radius: 0;
+}
+
+button#repeat-btn.off-state {
+    background-color: #555;
+    opacity: 0.6;
+}
+
 .tempo-section {
     display: flex;
     align-items: center;

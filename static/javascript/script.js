@@ -40,41 +40,46 @@ function scheduler() {
 let tempo = 120; // Default BPM
 
 function advanceNote() {
-    // 60 seconds divided by BPM = length of one quarter note
     const secondsPerBeat = 60.0 / tempo;
-    
-    // Add that time to our tracker to know when the NEXT step starts
     nextNoteTime += secondsPerBeat;
     
-    // Move to the next cell in the grid (looping back to 0 after 15)
-    currentStep = (currentStep + 1) % 16; 
+    currentStep++; // Move forward one step
+    
+    // If we hit the end of the grid, loop back to the start of the grid (skipping the count-in)
+    if (currentStep >= 16) {
+        if (isRepeating) {
+            // If repeat is ON, loop back to the start of the grid
+            currentStep = 0; 
+        } else {
+            // If repeat is OFF, stop the engine!
+            isPlaying = false;
+            document.getElementById('start-btn').innerText = "Start";
+            currentStep = 0; // Reset back to 0 for the next time they hit play
+        }
+    }
 }
 
 function scheduleNote(stepNumber, time) {
+    if (stepNumber < 0) {
+        playSound(time); 
+        return; 
+    }
+
     const cell = document.getElementById(`cell-${stepNumber}`);
     if (!cell) return; 
-    // 1. How many notes are in this beat? (1, 2, 3, or 4)
+
     const subdivisionCount = parseInt(cell.dataset.subdivision);
-    
-    // 2. Calculate the time gap between each subdivision
     const secondsPerBeat = 60.0 / tempo;
     const intervalGap = secondsPerBeat / subdivisionCount;
 
-    // 3. Loop through and schedule each micro-beat!
     for (let i = 0; i < subdivisionCount; i++) {
-        // Calculate the exact time this specific micro-beat should play
         const microNoteTime = time + (i * intervalGap);
-        
-        // Play the audio
         playSound(microNoteTime);
 
-        // Sync the visual flash to match the micro-beat
         const delayBeforeVisual = (microNoteTime - audioCtx.currentTime) * 1000;
         
         setTimeout(() => {
-            cell.classList.add('active-beat');
-            // Remove the flash class fast enough so it can flash again 
-            // on the next subdivision (e.g., 50ms)
+            cell.classList.add('active-beat'); // Updated class name here!
             setTimeout(() => cell.classList.remove('active-beat'), 50); 
         }, delayBeforeVisual);
     }
@@ -102,10 +107,24 @@ startBtn.addEventListener('click', async () => {
     
     if (isPlaying) {
         startBtn.innerText = "Stop";
+        currentStep = -4;
         nextNoteTime = audioCtx.currentTime + 0.05; // Start playing almost immediately
         scheduler(); 
     } else {
         startBtn.innerText = "Start";
+    }
+});
+
+let isRepeating = true;
+const repeatBtn = document.getElementById('repeat-btn')
+
+repeatBtn.addEventListener('click', () => {
+    isRepeating = !isRepeating;
+
+    if (isRepeating) {
+        repeatBtn.classList.remove('off-state');
+    }else {
+        repeatBtn.classList.add('off-state')
     }
 });
 

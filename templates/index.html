@@ -16,6 +16,9 @@
         </div>
 
         <button id="start-btn">Start</button>
+        <button id="repeat-btn">
+            <img src="{{ url_for('static', path='/images/repeat.svg') }}" alt="Repeat button" class="icon-btn active-state">
+        </button>
     </div>
 
     {% include 'beat_pattern.html' %}
