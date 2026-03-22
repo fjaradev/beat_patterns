@@ -50,6 +50,11 @@ button {
     transition: transform 0.1s, background-color 0.2s;
 }
 
+img {
+    width: 100%;
+    border-radius: 15%;
+}
+
 button:hover {
     background-color: #d1a3ff;
 }

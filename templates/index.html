@@ -2,7 +2,23 @@
 
 {% block content %}
 
-    <h1>{{ pattern }}</h1>
+    <h1>Beat-Patterns</h1>
+
+        <!-- Control Panel -->
+    <div class="controls">
+        <button id="generate-btn" hx-post="/generate-pattern" hx-target=".grid-container" hx-swap="outerHTML">Generate New Pattern</button>
+
+        
+        <div class="tempo-section">
+            <label for="tempo-slider">Tempo</label>
+            <input type="range" id="tempo-slider" min="60" max="200" value="120">
+            <span class="tempo-display" id="tempo-value">120 BPM</span>
+        </div>
+
+        <button id="start-btn">Start</button>
+    </div>
+
+    {% include 'beat_pattern.html' %}
     
 
 {% endblock content %}

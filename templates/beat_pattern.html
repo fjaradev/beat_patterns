@@ -1,19 +1,11 @@
-<h1>Beat-Patterns</h1>
 
-        <!-- Control Panel -->
-    <div class="controls">
-        <button id="generate-btn">Generate New Pattern</button>
-        
-        <div class="tempo-section">
-            <label for="tempo-slider">Tempo</label>
-            <input type="range" id="tempo-slider" min="60" max="200" value="120">
-            <span class="tempo-display" id="tempo-value">120 BPM</span>
-        </div>
 
-        <button id="start-btn">Start</button>
-    </div>
-
-    <!-- 4x4 Sequencer Grid -->
+  
     <div class="grid-container" id="grid">
-        <!-- Cells will be generated here by JavaScript -->
+        {% for beat in pattern %}
+        <div>
+            <img src="static/images/{{beat}}.png" alt="">
+        </div>
+        {% endfor %}
     </div>
+    

@@ -38,3 +38,9 @@ sequencer = Sequencer()
 def homes(request: Request):
     sequencer.generate_pattern()
     return templates.TemplateResponse(name="index.html", context={"request": request, "pattern": sequencer.pattern})
+
+
+@app.post(path="/generate-pattern", response_class=HTMLResponse)
+def generate_pattern(request: Request):
+    sequencer.generate_pattern()
+    return templates.TemplateResponse(name="beat_pattern.html", context={"request": request, "pattern": sequencer.pattern})
