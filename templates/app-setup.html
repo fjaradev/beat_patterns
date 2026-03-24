@@ -7,6 +7,7 @@ App Set-up
 {% block content %}
     <h1>Patterns Settings</h1>
     <div class="set-up-container">
+        <p>Select the subdivitions that you want to have in your pattern, you must select at least one.</p>
         <form action="/confirm-selection" method="POST" onsubmit="return validateSelection()">
             <div class="set-up-images-container">
                 {% for _ in range(4) %}
