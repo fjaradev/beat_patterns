@@ -5,9 +5,8 @@ Beat-Patterns Sequencer
 {% endblock title%}
 
 {% block content %}
-
     <h1>Beat-Patterns</h1>
-
+    
         <!-- Control Panel -->
     <div class="controls">
         <button id="generate-btn" hx-post="{{ url_for('generate_pattern') }}" hx-target=".grid-container" hx-swap="outerHTML">Generate New Pattern</button>
@@ -28,5 +27,4 @@ Beat-Patterns Sequencer
 
     {% include 'beat_pattern.html' %}
     
-
 {% endblock content %}

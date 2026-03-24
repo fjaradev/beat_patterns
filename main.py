@@ -18,18 +18,18 @@ class Sequencer:
     
     def __init__(self):
         self.pattern: List[int] = []
-        self.pattern_size: int = 16
+        self.pattern_num_bars: int = 4
         self.active_subdivisions: List[int] = [1, 2, 3, 4]
         
     def generate_pattern(self):
         """
             Generates a new array with random numbers between 1 and 4.\n
             It modifies the instance pattern attribute with the new array and clears the previous one.\n
-            The size of the pattern will be defined by the pattern_size.
+            The size of the pattern will be defined by the pattern_num_bars.
         """
         
         self.pattern.clear()
-        for _ in range(self.pattern_size):
+        for _ in range(4 * self.pattern_num_bars):
             self.pattern.append(choice(self.active_subdivisions))
             
 
@@ -51,6 +51,7 @@ async def app_set_up(request: Request):
     return templates.TemplateResponse(name="app-setup.html", context={"request": request, "title": "Set-up"})
 
 @app.post(path="/confirm-selection")
-async def confirm_selection(selected_ids: Annotated[List[int], Form()] = []):
+async def confirm_selection(selected_ids: Annotated[List[int], Form(min_length=1)]):
     sequencer.active_subdivisions = selected_ids
     return RedirectResponse(url="/", status_code=303)
+    

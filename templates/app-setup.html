@@ -7,7 +7,7 @@ App Set-up
 {% block content %}
     <h1>Patterns Settings</h1>
     <div class="set-up-container">
-        <form action="/confirm-selection" method="POST">
+        <form action="/confirm-selection" method="POST" onsubmit="return validateSelection()">
             <div class="set-up-images-container">
                 {% for _ in range(4) %}
                 <label class="image-option">
@@ -20,5 +20,16 @@ App Set-up
             <button type="submit">Confirm selections</button>
         </form>
     </div>
+
+    <script>
+        function validateSelection() {
+            const checkboxes = document.querySelectorAll('input[name="selected_ids"]:checked');
+            if (checkboxes.length === 0) {
+                alert("Please select at least one image!");
+                return false;
+            }
+            return true;
+        }
+    </script>
 
 {% endblock content %}
