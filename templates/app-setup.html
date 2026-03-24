@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+App Set-up
+{% endblock title%}
+
+{% block content %}
+    <h1>Patterns Settings</h1>
+    <div class="set-up-container">
+        <form action="/confirm-selection" method="POST">
+            <div class="set-up-images-container">
+                {% for _ in range(4) %}
+                <label class="image-option">
+                    <input type="checkbox" name="selected_ids" value="{{loop.index}}" class="hidden-check">
+                    <img class="set-up-img" src="{{ url_for('static', path='/images/' + (loop.index|string) + '.png') }}"
+                        alt="{{ 'pattern number ' + 'i' }}">
+                </label>
+                {% endfor %}
+            </div>
+            <button type="submit">Confirm selections</button>
+        </form>
+    </div>
+
+{% endblock content %}

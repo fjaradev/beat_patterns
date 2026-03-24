@@ -1,8 +1,9 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Form
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from random import randint
+from typing import List, Annotated
+from random import choice, choices
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), "static")
@@ -16,8 +17,9 @@ class Sequencer:
     """
     
     def __init__(self):
-        self.pattern = []
-        self.pattern_size = 16
+        self.pattern: List[int] = []
+        self.pattern_size: int = 16
+        self.active_subdivisions: List[int] = [1, 2, 3, 4]
         
     def generate_pattern(self):
         """
@@ -28,7 +30,7 @@ class Sequencer:
         
         self.pattern.clear()
         for _ in range(self.pattern_size):
-            self.pattern.append(randint(1, 4))
+            self.pattern.append(choice(self.active_subdivisions))
             
 
 sequencer = Sequencer()
@@ -39,8 +41,16 @@ async def homes(request: Request):
     sequencer.generate_pattern()
     return templates.TemplateResponse(name="index.html", context={"request": request, "pattern": sequencer.pattern})
 
-
 @app.post(path="/generate-pattern", response_class=HTMLResponse)
 async def generate_pattern(request: Request):
     sequencer.generate_pattern()
     return templates.TemplateResponse(name="beat_pattern.html", context={"request": request, "pattern": sequencer.pattern})
+
+@app.get(path="/app-set-up", response_class=HTMLResponse)
+async def app_set_up(request: Request):
+    return templates.TemplateResponse(name="app-setup.html", context={"request": request, "title": "Set-up"})
+
+@app.post(path="/confirm-selection")
+async def confirm_selection(selected_ids: Annotated[List[int], Form()] = []):
+    sequencer.active_subdivisions = selected_ids
+    return RedirectResponse(url="/", status_code=303)

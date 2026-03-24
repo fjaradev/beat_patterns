@@ -33,7 +33,7 @@ h1 {
     gap: 20px;
     align-items: center;
     margin-bottom: 40px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     flex-wrap: wrap;
     justify-content: center;
 }
@@ -68,7 +68,8 @@ button#start {
 }
 
 button#start.playing {
-    background-color: #cf6679; /* Red for stop */
+    background-color: #cf6679;
+    /* Red for stop */
 }
 
 .icon-btn {
@@ -79,7 +80,7 @@ button#start.playing {
 }
 
 .icon-btn img {
-    width: 24px; 
+    width: 24px;
     height: 24px;
     border-radius: 0;
 }
@@ -93,7 +94,7 @@ button#repeat-btn.off-state {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     padding: 10px 15px;
     border-radius: 8px;
 }
@@ -117,7 +118,7 @@ input[type="range"] {
     background-color: var(--panel-bg);
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     width: 100%;
     max-width: 600px;
     aspect-ratio: 1 / 1;
@@ -130,7 +131,7 @@ input[type="range"] {
     justify-content: center;
     align-items: center;
     transition: background-color 0.05s ease, transform 0.05s ease;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .grid-cell svg {
@@ -155,8 +156,43 @@ input[type="range"] {
         gap: 10px;
         padding: 10px;
     }
+
     .controls {
         flex-direction: column;
         width: 100%;
     }
+}
+
+.hidden-check {
+    display: none;
+}
+
+.image-option img {
+    width: 150px;
+    border: 4px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hidden-check:checked + img {
+    border-color: #fff;
+    transform: scale(1.05);
+}
+
+.set-up-container {
+    width: 100%;
+    display: flex;
+    gap: 3rem;
+    flex-direction: column;
+    align-items: center;
+}
+
+.set-up-images-container {
+    width: 75%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.set-up-img {
+    width: 100px;
 }
